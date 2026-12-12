@@ -1,0 +1,239 @@
+# Seconds a player must wait between equipping kits
+equip-cooldown-seconds: 30
+
+# Equipping a kit adds it to your inventory (nothing is deleted). With this on, you can
+# only equip one kit per life (resets when you die), which stops kit farming.
+equip-once-per-life: false
+
+# Combat mode: hitting (or being hit by) another player puts both in combat. Logging out while in
+# combat wipes your inventory. Combat ends when the timer runs out or your opponent dies/leaves.
+# You can't use /home or equip kits while in combat.
+combat:
+  enabled: true
+  seconds: 15
+
+# /home (use /sethome first)
+home:
+  warmup-seconds: 3
+
+# /globalmessage: seconds a player must wait before they can click Continue
+globalmessage:
+  wait-seconds: 20
+
+# Crystal PvP world repair: blocks destroyed by end crystals are put back
+# automatically every interval-seconds.
+repair:
+  enabled: true
+  interval-seconds: 300
+  blocks-per-tick: 300
+  announce: true
+  max-tracked-blocks: 200000
+
+# Built-in login system (replaces AuthMC - remove that plugin).
+# Passwords are stored hashed (PBKDF2) in plugins/PvpKits/auth.yml.
+auth:
+  enabled: true
+  timeout-seconds: 90        # kick if not logged in after this long
+  min-password-length: 6
+  max-attempts: 5            # wrong passwords before the name is locked
+  lock-minutes: 5
+  session-minutes: 0         # >0: skip login if same IP rejoins within this many minutes
+  max-accounts-per-ip: 5     # 0 = unlimited
+
+# /request -> /viewrequests
+request:
+  admin-name: KidsInABox_2
+  cooldown-seconds: 30
+  max-length: 200
+
+# Screen shown on join. Players must tick the box and click the button.
+# %repair_minutes% is replaced with the repair interval.
+welcome:
+  enabled: true
+  show-every-join: true    # true = shown every time a player joins. false = only until they accept once. /guide reopens it any time
+  delay-ticks: 40
+  title: "&6&lHow this server works"
+  lines:
+    - "&6&lGetting started"
+    - "&7This is a PvP server. Press &eESC&7 and click &ePvP Kits&7 (or press &eG&7, or type &e/kits&7) to pick a kit, then go fight."
+    - "&6&lKills unlock kits"
+    - "&7Every player you kill counts. Stronger kits need more kills, and locked kits show how many you still need. Check your kills, playtime and progress with &e/stats&7."
+    - "&7Kills needed: %kit_list%"
+    - "&7You can swap kits whenever you like (short cooldown). Picking a kit adds it to your inventory, and your own items are kept."
+    - "&6&lCrystal PvP and world repair"
+    - "&7Crystal PvP is allowed. Blocks blown up by end crystals are put back automatically every &e%repair_minutes% minutes&7, so don't build anything important in a fight zone."
+    - "&6&lHome"
+    - "&7Set a home with &e/sethome&7 and teleport back with &e/home&7 (short warm-up, don't move)."
+    - "&6&lCombat"
+    - "&7Hitting a player, or getting hit by one, puts you in combat for &e%combat_seconds% seconds&7. &cLogging out in combat wipes your inventory!&7 You can't use /home or kits in combat. Combat ends early if your opponent dies."
+    - "&6&lRequests"
+    - "&7Got an idea, a bug or a problem? Type &e/request <message>&7 and it goes straight to KidsInABox_2."
+    - "&6&lYour account"
+    - "&7Change your password with &e/changepassword <old> <new>&7. Never share it with anyone."
+    - "&6&lCommands"
+    - "&e/kits&7 kit menu, &e/stats&7 your stats, &e/home&7 go home, &e/guide&7 this guide, &e/request&7 message the owner."
+
+# Item format: MATERIAL,amount,enchant:level,enchant:level
+# Armor is auto-equipped, shields go in the off-hand.
+# Enchant names are vanilla ids (sharpness, protection, unbreaking, ...).
+# Kit ids (the keys under "kits") should be lowercase letters, numbers, _ or -.
+kits:
+  starter:
+    display: "&aStarter"
+    kills: 0
+    items:
+      - STONE_SWORD,1
+      - COOKED_BEEF,16
+      - IRON_HELMET,1
+      - IRON_CHESTPLATE,1
+      - LEATHER_LEGGINGS,1
+      - LEATHER_BOOTS,1
+  sword:
+    display: "&eSword & Shield"
+    kills: 5
+    items:
+      - IRON_SWORD,1,sharpness:1
+      - SHIELD,1
+      - GOLDEN_APPLE,3
+      - COOKED_BEEF,24
+      - IRON_HELMET,1,protection:1
+      - IRON_CHESTPLATE,1,protection:1
+      - IRON_LEGGINGS,1,protection:1
+      - IRON_BOOTS,1,protection:1
+  axe:
+    display: "&6Axe"
+    kills: 10
+    items:
+      - DIAMOND_AXE,1,sharpness:2,unbreaking:2
+      - SHIELD,1,unbreaking:2
+      - GOLDEN_APPLE,4
+      - COOKED_BEEF,32
+      - IRON_HELMET,1,protection:2
+      - IRON_CHESTPLATE,1,protection:2
+      - IRON_LEGGINGS,1,protection:2
+      - IRON_BOOTS,1,protection:2
+  archer:
+    display: "&aArcher"
+    kills: 15
+    items:
+      - IRON_SWORD,1
+      - BOW,1,power:3,unbreaking:2
+      - ARROW,64
+      - GOLDEN_APPLE,3
+      - COOKED_BEEF,24
+      - IRON_HELMET,1,protection:2
+      - IRON_CHESTPLATE,1,protection:2
+      - IRON_LEGGINGS,1,protection:2
+      - IRON_BOOTS,1,protection:2
+  uhc:
+    display: "&cUHC"
+    kills: 25
+    items:
+      - DIAMOND_SWORD,1,sharpness:2
+      - FISHING_ROD,1
+      - BOW,1,power:2
+      - ARROW,32
+      - GOLDEN_APPLE,6
+      - WATER_BUCKET,1
+      - LAVA_BUCKET,1
+      - COBBLESTONE,64
+      - OAK_PLANKS,32
+      - COOKED_BEEF,32
+      - DIAMOND_HELMET,1,protection:2
+      - DIAMOND_CHESTPLATE,1,protection:2
+      - IRON_LEGGINGS,1,protection:2
+      - IRON_BOOTS,1,protection:2
+  diapot:
+    display: "&bDia Pot"
+    kills: 40
+    items:
+      - DIAMOND_SWORD,1,sharpness:3,unbreaking:3
+      - SPLASH_POTION,8,potion:strong_healing
+      - SPLASH_POTION,2,potion:strong_swiftness
+      - SPLASH_POTION,2,potion:strong_strength
+      - ENDER_PEARL,4
+      - GOLDEN_APPLE,6
+      - COOKED_BEEF,32
+      - DIAMOND_HELMET,1,protection:3,unbreaking:3
+      - DIAMOND_CHESTPLATE,1,protection:3,unbreaking:3
+      - DIAMOND_LEGGINGS,1,protection:3,unbreaking:3
+      - DIAMOND_BOOTS,1,protection:3,unbreaking:3
+  nethpot:
+    display: "&5Neth Pot"
+    kills: 55
+    items:
+      - NETHERITE_SWORD,1,sharpness:5,unbreaking:3
+      - SPLASH_POTION,12,potion:strong_healing
+      - SPLASH_POTION,3,potion:strong_swiftness
+      - SPLASH_POTION,3,potion:strong_strength
+      - SPLASH_POTION,1,potion:long_fire_resistance
+      - ENDER_PEARL,8
+      - TOTEM_OF_UNDYING,1
+      - GOLDEN_APPLE,8
+      - COOKED_BEEF,64
+      - NETHERITE_HELMET,1,protection:4,unbreaking:3
+      - NETHERITE_CHESTPLATE,1,protection:4,unbreaking:3
+      - NETHERITE_LEGGINGS,1,protection:4,unbreaking:3
+      - NETHERITE_BOOTS,1,protection:4,unbreaking:3,feather_falling:4
+  spear:
+    display: "&2&lSpear"
+    kills: 70
+    items:
+      - NETHERITE_SPEAR,1,lunge:3,unbreaking:3,mending:1
+      - SHIELD,1,unbreaking:3
+      - ENDER_PEARL,4
+      - TOTEM_OF_UNDYING,1
+      - ENCHANTED_GOLDEN_APPLE,2
+      - GOLDEN_APPLE,8
+      - COOKED_BEEF,64
+      - NETHERITE_HELMET,1,protection:4,unbreaking:3
+      - NETHERITE_CHESTPLATE,1,protection:4,unbreaking:3
+      - NETHERITE_LEGGINGS,1,protection:4,unbreaking:3
+      - NETHERITE_BOOTS,1,protection:4,unbreaking:3
+  mace:
+    display: "&3&lMace"
+    kills: 85
+    items:
+      - MACE,1,breach:4,wind_burst:3,unbreaking:3,mending:1
+      - WIND_CHARGE,64
+      - ENDER_PEARL,4
+      - TOTEM_OF_UNDYING,1
+      - ENCHANTED_GOLDEN_APPLE,2
+      - GOLDEN_APPLE,8
+      - COOKED_BEEF,64
+      - NETHERITE_HELMET,1,protection:4,unbreaking:3
+      - NETHERITE_CHESTPLATE,1,protection:4,unbreaking:3
+      - NETHERITE_LEGGINGS,1,protection:4,unbreaking:3
+      - NETHERITE_BOOTS,1,protection:4,unbreaking:3,feather_falling:4
+  crystal:
+    display: "&d&lCrystal"
+    kills: 100
+    items:
+      - NETHERITE_SWORD,1,sharpness:5,unbreaking:3
+      - END_CRYSTAL,64
+      - OBSIDIAN,64
+      - ENCHANTED_GOLDEN_APPLE,4
+      - GOLDEN_APPLE,8
+      - ENDER_PEARL,8
+      - TOTEM_OF_UNDYING,3
+      - COOKED_BEEF,64
+      - NETHERITE_HELMET,1,protection:4,unbreaking:3
+      - NETHERITE_CHESTPLATE,1,protection:4,unbreaking:3
+      - NETHERITE_LEGGINGS,1,protection:4,unbreaking:3
+      - NETHERITE_BOOTS,1,protection:4,unbreaking:3,feather_falling:4
+  spearmace:
+    display: "&4&lSpearMace"
+    kills: 150
+    items:
+      - NETHERITE_SPEAR,1,lunge:3,unbreaking:3,mending:1
+      - MACE,1,breach:4,wind_burst:3,unbreaking:3,mending:1
+      - WIND_CHARGE,64
+      - ENDER_PEARL,8
+      - TOTEM_OF_UNDYING,3
+      - ENCHANTED_GOLDEN_APPLE,4
+      - GOLDEN_APPLE,8
+      - COOKED_BEEF,64
+      - NETHERITE_HELMET,1,protection:4,unbreaking:3,mending:1
+      - NETHERITE_CHESTPLATE,1,protection:4,unbreaking:3,mending:1
+      - NETHERITE_LEGGINGS,1,protection:4,unbreaking:3,mending:1
+      - NETHERITE_BOOTS,1,protection:4,unbreaking:3,feather_falling:4,mending:1

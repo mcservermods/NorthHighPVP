@@ -1,0 +1,6 @@
+name: PvpKits
+version: '${project.version}'
+main: dev.pvpkits.PvpKits
+bootstrapper: dev.pvpkits.PvpKitsBootstrap
+api-version: '26.3'
+description: Kill-unlockable PvP kits shown in the ESC menu
