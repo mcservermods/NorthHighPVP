@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "PvpKits teleport block",
+    "min_format": 69,
+    "max_format": [
+      97,
+      99
+    ]
+  }
+}
